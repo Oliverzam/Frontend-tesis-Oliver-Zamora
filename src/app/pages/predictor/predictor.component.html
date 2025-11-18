@@ -1,0 +1,34 @@
+<div class="predictor-container">
+  <h2>Segmentación de Malezas</h2>
+
+  <!-- Input de imagen -->
+  <input type="file" (change)="onFileChange($event)" accept="image/*" />
+
+  <!-- Botón de envío -->
+  <button (click)="onSubmit()" [disabled]="!selectedFile || loading">
+    {{ loading ? 'Procesando...' : 'Procesar Imagen' }}
+  </button>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="result-box" style="border-left-color: var(--error); color: var(--error);">
+    {{ error }}
+  </div>
+
+  <!-- Imagen segmentada -->
+  <div *ngIf="outputImage" class="analysis-output">
+    <h3>Máscara Generada</h3>
+    <img [src]="outputImage" alt="Máscara segmentada">
+    <caption>Resultado visual de la segmentación</caption>
+  </div>
+
+  <!-- Porcentajes por clase -->
+  <div *ngIf="porcentajes" class="result-box">
+    <h3 style="margin-bottom: 0.5rem;">Porcentajes por Clase</h3>
+    <ul style="list-style: none; padding-left: 0;">
+      <li *ngFor="let item of porcentajes | keyvalue">
+        <strong>{{ item.key }}:</strong>
+        {{ item.value.porcentaje }}% ({{ item.value.pixeles }} píxeles)
+      </li>
+    </ul>
+  </div>
+</div>
